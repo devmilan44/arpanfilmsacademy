@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 import { REGISTRATION_STATUSES } from "../lib/constants";
 import { MediaSchema, PrivateFileSchema } from "./MediaSchema";
 
@@ -56,12 +57,12 @@ RegistrationSchema.index({ mobile: 1, createdAt: -1 });
 
 export type RegistrationDoc = InferSchemaType<typeof RegistrationSchema>;
 export const Registration: Model<RegistrationDoc> =
-  (models.Registration as Model<RegistrationDoc>) || model<RegistrationDoc>("Registration", RegistrationSchema);
+  defineModel<RegistrationDoc>("Registration", RegistrationSchema);
 
 /** Sequence numbers (e.g. registration numbers). */
 const CounterSchema = new Schema({ _id: { type: String, required: true }, seq: { type: Number, default: 0 } });
 export const Counter: Model<{ _id: string; seq: number }> =
-  (models.Counter as Model<{ _id: string; seq: number }>) || model<{ _id: string; seq: number }>("Counter", CounterSchema);
+  defineModel<{ _id: string; seq: number }>("Counter", CounterSchema);
 
 /** "AFA-2026-0001": year-based, increasing, never reused. */
 export async function nextRegistrationNo() {

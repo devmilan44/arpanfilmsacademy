@@ -80,7 +80,7 @@ export async function getPublishedReviews(): Promise<PublicReviewDTO[]> {
     const docs = await StudentReview.find({ status: "approved", consentToPublish: true })
       .sort({ order: 1, createdAt: -1 }) // the admin's drag order; "featured" only adds a star
       .limit(24)
-      .select("-mobile -ipHash")
+      .select("-ipHash") // mobile is only passed on (publicMobile) when the student agreed
       .lean();
     cacheLife("content");
     return docs.map(toPublicReview);

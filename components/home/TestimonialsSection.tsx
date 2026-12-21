@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Quote, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Phone, Quote, Star } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { buttonClass } from "@/components/ui/Button";
 import { initials } from "@/lib/utils";
+import { formatMobile } from "@/lib/phone";
 import type { PublicReviewDTO } from "@/types";
 import { Carousel } from "./Carousel";
 import { SectionHeading } from "./SectionHeading";
@@ -78,6 +79,15 @@ function ReviewCard({ review }: { review: PublicReviewDTO }) {
           <div className="min-w-0">
             <h3 className="truncate font-semibold text-paper">{review.name}</h3>
             <p className="truncate text-[12.5px] text-mist">{review.courseTitle}</p>
+            {review.publicMobile && (
+              <a
+                href={`tel:${review.publicMobile}`}
+                className="mt-0.5 inline-flex items-center gap-1.5 text-[12.5px] text-gold-soft transition-colors hover:text-gold"
+                aria-label={`Call ${review.name}`}
+              >
+                <Phone className="h-3 w-3" /> {formatMobile(review.publicMobile)}
+              </a>
+            )}
           </div>
           {review.featured && (
             <Star className="ml-auto h-4 w-4 shrink-0 fill-gold text-gold" aria-label="Featured story" />

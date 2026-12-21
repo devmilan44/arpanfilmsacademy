@@ -96,6 +96,7 @@ export async function saveReview(id: string | null, input: unknown) {
       status: data.status,
       featured: data.status === "approved" ? data.featured : false,
       consentToPublish: data.consentToPublish,
+      showMobile: data.showMobile,
       student: student?._id ?? review.student ?? null,
     });
     if (data.consentToPublish && !wasConsented) review.consentAt = new Date();

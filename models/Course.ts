@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 
 const CourseSchema = new Schema(
   {
@@ -18,4 +19,4 @@ const CourseSchema = new Schema(
 CourseSchema.index({ active: 1, order: 1 });
 
 export type CourseDoc = InferSchemaType<typeof CourseSchema>;
-export const Course: Model<CourseDoc> = (models.Course as Model<CourseDoc>) || model<CourseDoc>("Course", CourseSchema);
+export const Course: Model<CourseDoc> = defineModel<CourseDoc>("Course", CourseSchema);

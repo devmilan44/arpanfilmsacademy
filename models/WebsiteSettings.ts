@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 
 /** Singleton document (key = "site") holding all editable site content. */
 const WebsiteSettingsSchema = new Schema(
@@ -38,5 +39,4 @@ const WebsiteSettingsSchema = new Schema(
 
 export type WebsiteSettingsDoc = InferSchemaType<typeof WebsiteSettingsSchema>;
 export const WebsiteSettings: Model<WebsiteSettingsDoc> =
-  (models.WebsiteSettings as Model<WebsiteSettingsDoc>) ||
-  model<WebsiteSettingsDoc>("WebsiteSettings", WebsiteSettingsSchema);
+  defineModel<WebsiteSettingsDoc>("WebsiteSettings", WebsiteSettingsSchema);

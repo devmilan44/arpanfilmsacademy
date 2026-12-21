@@ -281,6 +281,7 @@ export const adminReviewSchema = z.object({
   status: z.enum(REVIEW_STATUSES).default("pending"),
   featured: z.boolean().default(false),
   consentToPublish: z.boolean().default(false),
+  showMobile: z.boolean().default(false),
 });
 
 export const inquiryUpdateSchema = z.object({

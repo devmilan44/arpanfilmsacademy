@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 import { INQUIRY_STATUSES } from "../lib/constants";
 
 const InquirySchema = new Schema(
@@ -27,4 +28,4 @@ InquirySchema.index({ courseSlug: 1, createdAt: -1 });
 InquirySchema.index({ mobile: 1, createdAt: -1 });
 
 export type InquiryDoc = InferSchemaType<typeof InquirySchema>;
-export const Inquiry: Model<InquiryDoc> = (models.Inquiry as Model<InquiryDoc>) || model<InquiryDoc>("Inquiry", InquirySchema);
+export const Inquiry: Model<InquiryDoc> = defineModel<InquiryDoc>("Inquiry", InquirySchema);

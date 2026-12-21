@@ -106,6 +106,7 @@ export function toPublicReview(d: Lean): PublicReviewDTO {
     video: toMedia(d.video),
     photoUrl: d.photo?.url ?? "",
     featured: Boolean(d.featured),
+    publicMobile: d.showMobile && d.mobile ? String(d.mobile) : "",
   };
 }
 
@@ -117,6 +118,7 @@ export function toAdminReview(d: Lean): AdminReviewDTO {
     status: d.status,
     order: d.order ?? 0,
     consentToPublish: Boolean(d.consentToPublish),
+    showMobile: Boolean(d.showMobile),
     source: d.source ?? "public-form",
     createdAt: iso(d.createdAt),
     reviewedAt: d.reviewedAt ? iso(d.reviewedAt) : null,

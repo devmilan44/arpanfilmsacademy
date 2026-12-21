@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 import { MediaSchema } from "./MediaSchema";
 
 const InstagramReelSchema = new Schema(
@@ -23,4 +24,4 @@ InstagramReelSchema.index({ url: 1 }, { unique: true, partialFilterExpression: {
 
 export type InstagramReelDoc = InferSchemaType<typeof InstagramReelSchema>;
 export const InstagramReel: Model<InstagramReelDoc> =
-  (models.InstagramReel as Model<InstagramReelDoc>) || model<InstagramReelDoc>("InstagramReel", InstagramReelSchema);
+  defineModel<InstagramReelDoc>("InstagramReel", InstagramReelSchema);

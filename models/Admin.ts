@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 
 const AdminSchema = new Schema(
   {
@@ -11,4 +12,4 @@ const AdminSchema = new Schema(
 );
 
 export type AdminDoc = InferSchemaType<typeof AdminSchema>;
-export const Admin: Model<AdminDoc> = (models.Admin as Model<AdminDoc>) || model<AdminDoc>("Admin", AdminSchema);
+export const Admin: Model<AdminDoc> = defineModel<AdminDoc>("Admin", AdminSchema);

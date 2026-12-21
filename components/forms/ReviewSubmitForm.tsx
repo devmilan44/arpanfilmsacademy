@@ -264,8 +264,7 @@ export function ReviewSubmitForm({ courses, academyName }: { courses: CourseOpti
           label={
             <>
               I confirm I trained at {academyName} and I give consent for {academyName} to publish my name, photo, written
-              review and video on its website and social media. My mobile number will not be published. I can ask for my
-              review to be removed at any time.
+              review and video on its website and social media. I can ask for my review to be removed at any time.
             </>
           }
         />

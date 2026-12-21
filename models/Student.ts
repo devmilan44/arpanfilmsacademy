@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import { Schema, type InferSchemaType, type Model } from "mongoose";
+import { defineModel } from "./defineModel";
 import { STUDENT_STATUSES } from "../lib/constants";
 import { PrivateFileSchema } from "./MediaSchema";
 
@@ -44,4 +45,4 @@ StudentSchema.index({ createdAt: -1 });
 StudentSchema.index({ courseSlug: 1, status: 1 });
 
 export type StudentDoc = InferSchemaType<typeof StudentSchema>;
-export const Student: Model<StudentDoc> = (models.Student as Model<StudentDoc>) || model<StudentDoc>("Student", StudentSchema);
+export const Student: Model<StudentDoc> = defineModel<StudentDoc>("Student", StudentSchema);

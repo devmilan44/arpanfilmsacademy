@@ -80,6 +80,8 @@ export type PublicReviewDTO = {
   feedback: string;
   video: MediaDTO | null;
   photoUrl: string;
+  /** The student's mobile, only when they agreed to show it publicly; otherwise "". */
+  publicMobile: string;
   featured: boolean;
 };
 
@@ -89,6 +91,7 @@ export type AdminReviewDTO = PublicReviewDTO & {
   status: ReviewStatus;
   order: number;
   consentToPublish: boolean;
+  showMobile: boolean;
   source: "public-form" | "admin";
   createdAt: string;
   reviewedAt: string | null;

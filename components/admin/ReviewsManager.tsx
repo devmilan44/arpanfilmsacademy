@@ -39,6 +39,7 @@ type Draft = {
   status: ReviewStatus;
   featured: boolean;
   consentToPublish: boolean;
+  showMobile: boolean;
   video: DropzoneValue;
   photo: DropzoneValue;
   removePhoto: boolean;
@@ -54,6 +55,7 @@ const toDraft = (r?: AdminReviewDTO): Draft => ({
   status: r?.status ?? "pending",
   featured: r?.featured ?? false,
   consentToPublish: r?.consentToPublish ?? false,
+  showMobile: r?.showMobile ?? false,
   video: r?.video ? { publicId: r.video.publicId, url: r.video.url, duration: r.video.duration } : null,
   photo: r?.photoUrl ? { publicId: r.photoPublicId, url: r.photoUrl } : null,
   removePhoto: false,
@@ -196,6 +198,7 @@ export function ReviewsManager({
                   <span>{formatDate(r.createdAt, true)}</span>
                   <span>{r.source === "admin" ? "Added by admin" : "Public form"}</span>
                   {!r.consentToPublish && <span className="text-danger">No publishing consent</span>}
+                  {r.showMobile && <span className="text-gold-soft">Mobile shown on website</span>}
                   {r.studentId && <span className="text-ok">Linked to student</span>}
                 </div>
                 {r.feedback && <p className="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-paper/85">“<RichText text={r.feedback} />”</p>}
@@ -268,6 +271,7 @@ export function ReviewsManager({
                     status: d.status,
                     featured: d.featured,
                     consentToPublish: d.consentToPublish,
+                    showMobile: d.showMobile,
                     videoPublicId: d.video?.publicId ?? "",
                     photoPublicId: d.photo?.publicId ?? "",
                     removePhoto: d.removePhoto,
@@ -343,6 +347,11 @@ export function ReviewsManager({
                 onChange={(e) => setDraft({ consentToPublish: e.target.checked })}
                 invalid={!!fieldErrors.consentToPublish}
                 label="The student has given consent to publish their name, photo, review and video."
+              />
+              <Checkbox
+                checked={editing.draft.showMobile}
+                onChange={(e) => setDraft({ showMobile: e.target.checked })}
+                label="Show the student's mobile number on the website (only if they agreed to it)."
               />
               {editing.draft.status === "approved" && (
                 <Checkbox checked={editing.draft.featured} onChange={(e) => setDraft({ featured: e.target.checked })} label="Feature this review (adds a gold star on the homepage)" />
