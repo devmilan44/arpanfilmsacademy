@@ -9,15 +9,22 @@ import { HairlineLabel, SoftwareChips } from "./SoftwareChips";
 
 const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|$)/i;
 
-/** Italicise the last two words of the headline for a cinematic rhythm. */
+/**
+ * Italicise the last two words of the headline for a cinematic rhythm, and
+ * split it into two lines on desktop: "Turn Your Creativity" / "Into Cinematic Stories."
+ */
 function splitHeading(text: string) {
   const words = text.trim().split(/\s+/);
-  if (words.length < 4) return { lead: text, accent: "" };
-  return { lead: words.slice(0, -2).join(" "), accent: words.slice(-2).join(" ") };
+  if (words.length < 4) return { line1: text, line2: "", accent: "" };
+  return {
+    line1: words.slice(0, -3).join(" "),
+    line2: words.at(-3) ?? "",
+    accent: words.slice(-2).join(" "),
+  };
 }
 
 export function Hero({ settings, courses }: { settings: SiteSettings; courses: CourseDTO[] }) {
-  const { lead, accent } = splitHeading(settings.heroHeading);
+  const { line1, line2, accent } = splitHeading(settings.heroHeading);
   const media = settings.heroMediaUrl;
 
   return (
@@ -57,8 +64,12 @@ export function Hero({ settings, courses }: { settings: SiteSettings; courses: C
               <span className="h-px w-8 shrink-0 bg-gold/50 max-sm:w-4" />
               {settings.heroEyebrow}
             </p>
-            <h1 className="display mt-7 text-balance text-[3.1rem] sm:text-7xl lg:text-[5.4rem]">
-              {lead} {accent && <em className="text-gold-soft">{accent}</em>}
+            {/* Desktop: exactly two lines, sized to fit the column (font ≈ width / 9.7). */}
+            <h1 className="display mt-7 text-balance text-[3.1rem] sm:text-7xl lg:text-[min(5vw,4rem)] lg:leading-[1.05]">
+              <span className="lg:block lg:whitespace-nowrap">{line1}</span>{" "}
+              <span className="lg:block lg:whitespace-nowrap">
+                {line2} {accent && <em className="text-gold-soft">{accent}</em>}
+              </span>
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-[17px] leading-relaxed text-mist">{settings.heroDescription}</p>
 
