@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Cinematic palette: deep charcoal, warm off-white, restrained champagne. */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-coal: #111113;
+  --color-panel: #17171a;
+  --color-raised: #1e1e22;
+  --color-line: rgb(242 237 228 / 0.09);
+  --color-line-strong: rgb(242 237 228 / 0.16);
+  --color-paper: #f2ede4;
+  --color-mist: #a7a198;
+  --color-smoke: #6f6b65;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #e2cfa6;
+  --color-gold-deep: #8c7447;
+  --color-danger: #e2705f;
+  --color-ok: #86b892;
+  --color-warn: #d9b25f;
+
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Like the wedding platform, small labels use Inter too (no separate mono font). */
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 1.25rem;
+
+  --animate-grain: grain 8s steps(10) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rec: rec 1.6s ease-in-out infinite;
+
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -10%); }
+    30% { transform: translate(3%, -15%); }
+    50% { transform: translate(12%, 9%); }
+    70% { transform: translate(9%, 4%); }
+    90% { transform: translate(-1%, 7%); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    /* Playfair Display defaults to old-style figures ("0" looks like "o"): use standard ones. */
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    background: rgb(201 169 110 / 0.35);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input, textarea, select { font: inherit; }
+  /* Tailwind v4 no longer gives buttons a pointer cursor — restore it site-wide. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="switch"]:not(:disabled),
+  label:has(input[type="checkbox"]),
+  summary,
+  select:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  [id] { scroll-margin-top: 96px; }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+  /* Former mono text (reg. numbers, timecodes, counters): keep digits evenly spaced. */
+  .font-mono {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-gold;
+  }
+  .display {
+    @apply font-display font-normal leading-[0.98] tracking-[-0.01em];
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-panel;
+  }
+  .hairline {
+    background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
+    height: 1px;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-coal/80 px-4 py-3 text-[15px] text-paper
+      placeholder:text-smoke transition-colors outline-none
+      focus:border-gold/70 focus:bg-coal
+      disabled:opacity-60;
+  }
+  .field-error { @apply border-danger/70; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  /* Carousel edges fade out where more cards continue (widths animate via @property). */
+  .carousel-fade {
+    --fade-l: 40px;
+    --fade-r: 40px;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    transition: --fade-l 0.45s ease, --fade-r 0.45s ease;
+  }
+  @media (min-width: 640px) {
+    .carousel-fade {
+      --fade-l: 72px;
+      --fade-r: 72px;
+    }
+  }
+}
+
+/* Film grain overlay — a tiny SVG noise tile, GPU-cheap. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: var(--animate-grain);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain::after { animation: none; }
+}
+
+/* Thin, elegant scrollbars in the admin. */
+.admin-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+@property --fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
